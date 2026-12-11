@@ -7,3 +7,10 @@
 /sw.js
   Cache-Control: no-cache
   Service-Worker-Allowed: /
+
+# Keep Cloudflare's *.pages.dev copies out of search engines and AI search
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
