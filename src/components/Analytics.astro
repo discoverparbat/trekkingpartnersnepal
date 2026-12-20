@@ -9,15 +9,28 @@
 //   data-cookie-settings (the footer "Cookie settings" link) reopens the bar to change it.
 // • Ads features are always denied – we don't use Google ads.
 // Skips local dev builds and the private /admin pages.
+// Our own visits never count: opening any /admin page, or any page with ?notrack=1, marks that
+// browser as ours (localStorage 'tpn-notrack'), and GA never loads there again. ?notrack=0 undoes it.
 const GA_ID: string = 'G-Y74V2HMTHN';
 const PRIVACY_URL = '/privacy/';
 
 const path = Astro.url.pathname;
-const enabled = GA_ID !== '' && import.meta.env.PROD && !path.startsWith('/admin');
+const isAdmin = path.startsWith('/admin');
+const enabled = GA_ID !== '' && import.meta.env.PROD && !isAdmin;
 ---
+<script is:inline define:vars={{ isAdmin }}>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get('notrack');
+      if (isAdmin || q === '1') localStorage.setItem('tpn-notrack', '1');
+      if (q === '0') localStorage.removeItem('tpn-notrack');
+    } catch (e) {}
+  })();
+</script>
 {enabled && (
   <script is:inline define:vars={{ GA_ID, PRIVACY_URL }}>
     (function () {
+      try { if (localStorage.getItem('tpn-notrack') === '1') return; } catch (e) {}
       var KEY = 'cookie-consent';                       // 'granted' | 'denied'
       var REGIONS = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',
                      'PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH'];
