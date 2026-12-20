@@ -130,6 +130,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 </style>
 
 <script>
+  import { track } from '../../lib/track';
   import { supabase } from '../../lib/supabase';
   import { getUser, getMyProfile, isComplete, goToLogin, goToAccount } from '../../lib/auth';
   import { getTrek } from '../../data/treks';
@@ -283,7 +284,15 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
         ? 'Guides aren’t switched on yet (the site admin needs to run supabase/update-29-community-guides.sql).'
         : 'Could not publish: ' + msg);
     }
-    location.href = questionUrl(data.id) + '&new=1';
+    // GA4 key events: post_guide / ask_question. Wait for the hit (max 1s) before leaving the page.
+    const dest = questionUrl(data.id) + '&new=1';
+    const fromEmail = new URLSearchParams(location.search).get('utm_campaign') ?? '';
+    let left = false;
+    const leave = () => { if (!left) { left = true; location.href = dest; } };
+    if (typeof (window as any).gtag === 'function') {
+      track(guide ? 'post_guide' : 'ask_question', { trek, topic, campaign: fromEmail, event_callback: leave, event_timeout: 1000 });
+      setTimeout(leave, 1200);
+    } else leave();
   });
 
   start();
