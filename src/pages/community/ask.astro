@@ -214,6 +214,13 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
     if (pre && (pre === GENERAL || getTrek(pre))) f('trek').value = pre;
     if (new URLSearchParams(location.search).get('type') === 'guide') {
       (form.querySelector('input[name="kind"][value="guide"]') as HTMLInputElement).checked = true;
+      // ?trekked=YYYY-MM (from the "How was your trek?" email) fills in month and year
+      const tk = new URLSearchParams(location.search).get('trekked') ?? '';
+      const m = /^(20\d{2})-(0[1-9]|1[0-2])$/.exec(tk);
+      if (m) {
+        const yr = f('t-year') as unknown as HTMLSelectElement;
+        if ([...yr.options].some((o) => o.value === m[1])) { yr.value = m[1]; f('t-month').value = m[2]; }
+      }
     }
     setKind();
     gate.hidden = true;
