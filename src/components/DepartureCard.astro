@@ -4,7 +4,7 @@
 import { departureUrl, type Departure } from '../data/departures';
 import { getTrek } from '../data/treks';
 import { getRegion } from '../data/regions';
-import { operator } from '../data/operator';
+import { bookingUrl } from '../data/operator';
 
 interface Props { d: Departure }
 const { d } = Astro.props;
@@ -32,7 +32,7 @@ const name = trek?.name ?? d.trek;
     </div>
     <div class="dep-foot">
       <span class="price">{d.price ? <>From <strong>{d.price}</strong></> : 'Ask for price'}</span>
-      <a class:list={['btn btn-sm', full ? 'btn-outline' : 'btn-sun']} href={full ? operator.contact : departureUrl(d.id)}>{full ? 'Next date?' : 'View & join'}</a>
+      <a class:list={['btn btn-sm', full ? 'btn-outline' : 'btn-sun']} href={full ? bookingUrl(d) : departureUrl(d.id)}>{full ? 'Next date?' : 'View & join'}</a>
     </div>
   </div>
 </article>
