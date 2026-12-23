@@ -139,6 +139,25 @@ const COLS = 'id, sender_id, body, created_at';
 const toMessage = (r: any, me: string): ChatMessage =>
   ({ id: r.id, sender_id: r.sender_id, created_at: r.created_at, text: r.body ?? null, mine: r.sender_id === me });
 
+/** When I and the other person last read this chat. */
+export interface ReadState { mine: string | null; theirs: string | null }
+const readState = (r: any, me: string): ReadState => r.user_a === me
+  ? { mine: r.a_read_at ?? null, theirs: r.b_read_at ?? null }
+  : { mine: r.b_read_at ?? null, theirs: r.a_read_at ?? null };
+
+/** Where "Sent" and "Seen" go: only under my messages sent since the other person last wrote. */
+export function receipts(list: { mine: boolean; created_at: string }[], theirRead: string | null) {
+  const out = { seen: -1, sent: -1 };
+  const last = list.length - 1;
+  if (last < 0 || !list[last].mine) return out;
+  const read = theirRead ? Date.parse(theirRead) : -Infinity;
+  for (let i = last; i >= 0 && list[i].mine; i--) {
+    if (Date.parse(list[i].created_at) <= read) { out.seen = i; break; }
+  }
+  if (out.seen !== last) out.sent = last;
+  return out;
+}
+
 export class Chat {
   constructor(readonly convo: Conversation, readonly me: string) {}
 
@@ -155,11 +174,19 @@ export class Chat {
     return toMessage(data, this.me);
   }
 
+  async reads(): Promise<ReadState> {
+    const { data } = await supabase.from('conversations')
+      .select('user_a, a_read_at, b_read_at').eq('id', this.convo.id).maybeSingle();
+    return data ? readState(data, this.me) : { mine: null, theirs: null };
+  }
+
   /** Live updates for this chat (new messages, and old ones being restored). Returns an unsubscribe function. */
-  watch(onMessage: (m: ChatMessage) => void) {
+  watch(onMessage: (m: ChatMessage) => void, onRead: (r: ReadState) => void) {
     const ch = supabase.channel(`chat-${this.convo.id}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'messages', filter: `conversation_id=eq.${this.convo.id}` },
         (payload) => { if (payload.new && (payload.new as any).id) onMessage(toMessage(payload.new, this.me)); })
+      .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'conversations', filter: `id=eq.${this.convo.id}` },
+        (payload) => { if (payload.new && (payload.new as any).user_a) onRead(readState(payload.new, this.me)); })
       .subscribe();
     return () => { supabase.removeChannel(ch); };
   }

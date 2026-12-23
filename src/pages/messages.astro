@@ -154,6 +154,8 @@ import Base from '../layouts/Base.astro';
   .chat-body :global(.bubble.mine) { align-self: flex-end; background: var(--sky-100); color: var(--ink); border-color: var(--sky-200); }
   .chat-body :global(.bubble.locked) { font-style: italic; color: var(--muted); }
   .chat-body :global(.bubble time) { display: block; font-size: .7rem; opacity: .7; margin-top: 2px; text-align: right; }
+  .chat-body :global(.receipt) { align-self: flex-end; display: flex; align-items: center; gap: 6px; padding-right: 4px; font-size: .75rem; color: var(--muted); }
+  .chat-body :global(.receipt .avatar) { width: 18px; height: 18px; font-size: .62rem; }
   .chat-body :global(.hello) { margin: auto; text-align: center; max-width: 380px; color: var(--muted); font-size: .9rem; }
   .chat-state { padding: 12px 16px; border-top: 1px solid var(--line); background: #fff8f2; font-size: .9rem; }
   .chat-state :global(button) { margin-left: 8px; }
@@ -187,6 +189,8 @@ import Base from '../layouts/Base.astro';
   let chat: M.Chat | null = null;
   let messages: M.ChatMessage[] = [];
   let stopChat: (() => void) | null = null;
+  let theirRead: string | null = null;      // when the other person last read this chat
+  let readWaiting = false;                  // new messages arrived while this tab was in the background
 
   init();
 
@@ -266,7 +270,14 @@ import Base from '../layouts/Base.astro';
     show('app');
     await refreshList();
     M.watchConversations(me, () => refreshList());
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshList(); });
+    document.addEventListener('visibilitychange', () => { 
+      if (document.hidden) return;
+      refreshList();
+      if (!chat) return;
+      if (readWaiting) markSeen();
+      const open = chat;
+      open.reads().then((r) => { if (chat === open) setTheirRead(r.theirs); });
+    });
 
     const wanted = new URLSearchParams(location.search).get('c');
     const first = wanted && convos.find((c) => c.id === wanted);
@@ -292,6 +303,19 @@ import Base from '../layouts/Base.astro';
   }
 
   // ── One chat ───────────────────────────────────────────────
+  // Only counts as seen when the member is actually looking at this tab.
+  function markSeen() {
+    if (!chat) return;
+    readWaiting = document.hidden;
+    if (!readWaiting) M.markRead(chat.convo.id).then(() => refreshList());
+  }
+
+  function setTheirRead(at: string | null) {
+    if (at === theirRead) return;
+    theirRead = at;
+    render(true);
+  }
+
   async function openChat(c: M.Conversation) {
     stopChat?.();
     chat = new M.Chat(c, me);
@@ -309,19 +333,24 @@ import Base from '../layouts/Base.astro';
     $('body').replaceChildren(el('p', 'hello', 'Loading…'));
     document.querySelectorAll('.convo').forEach((n, i) => n.classList.toggle('on', convos[i]?.id === c.id));
 
-    const loaded = await chat.load();
+    readWaiting = false;
+    const [loaded, reads] = await Promise.all([chat.load(), chat.reads()]);
     if (chat?.convo.id !== c.id) return;          // switched chat meanwhile
     messages = loaded;
+    theirRead = reads.theirs;
     render();
     setState(c);
-    M.markRead(c.id).then(() => refreshList());
+    // Only when there's something new, so "Seen" keeps the time it was first seen.
+    const myRead = reads.mine ? Date.parse(reads.mine) : -Infinity;
+    if (c.unread || messages.some((m) => !m.mine && Date.parse(m.created_at) > myRead)) markSeen();
+    else refreshList();
     stopChat = chat.watch((m) => {
       const i = messages.findIndex((x) => x.id === m.id);
       if (i >= 0) { if (m.text !== null) { messages[i] = m; render(); } return; }
       messages.push(m);
       render();
-      if (!m.mine) M.markRead(c.id);
-    });
+      if (!m.mine) markSeen();
+    }, (r) => setTheirRead(r.theirs));
   }
 
   function setState(c: M.Conversation) {
@@ -344,6 +373,13 @@ import Base from '../layouts/Base.astro';
     composer.hidden = blocked;
   }
 
+  const seenTime = (iso: string) => {
+    const d = new Date(iso);
+    const time = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === new Date().toDateString() ? time
+      : `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}, ${time}`;
+  };
+
   const ago = (iso: string) => {
     const d = new Date(iso), now = new Date();
     return d.toDateString() === now.toDateString()
@@ -351,7 +387,7 @@ import Base from '../layouts/Base.astro';
       : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
   };
 
-  function render() {
+  function render(keepScroll = false) {
     const body = $('body');
     if (!messages.length) {
       const c = chat!.convo;
@@ -363,7 +399,8 @@ import Base from '../layouts/Base.astro';
     }
     const nodes: HTMLElement[] = [];
     let lastDay = '';
-    for (const m of messages) {
+    const marks = chat!.convo.blocked ? { seen: -1, sent: -1 } : M.receipts(messages, theirRead);
+    for (const [i, m] of messages.entries()) {
       const day = new Date(m.created_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
       if (day !== lastDay) { nodes.push(el('div', 'day', day)); lastDay = day; }
       const b = el('div', ['bubble', m.mine ? 'mine' : '', m.text === null ? 'locked' : ''].filter(Boolean).join(' '),
@@ -372,9 +409,17 @@ import Base from '../layouts/Base.astro';
       t.dateTime = m.created_at;
       b.append(t);
       nodes.push(b);
+      if (i === marks.seen) {
+        const r = el('div', 'receipt', `Seen ${seenTime(theirRead!)}`);
+        r.prepend(avatar(chat!.convo.other, 18));
+        nodes.push(r);
+      }
+      if (i === marks.sent) nodes.push(el('div', 'receipt', 'Sent'));
     }
+    const atEnd = body.scrollHeight - body.scrollTop - body.clientHeight < 60;
+    const top = body.scrollTop;
     body.replaceChildren(...nodes);
-    body.scrollTop = body.scrollHeight;
+    body.scrollTop = keepScroll && !atEnd ? top : body.scrollHeight;
   }
 
   // Composer: Enter sends, Shift+Enter adds a line
