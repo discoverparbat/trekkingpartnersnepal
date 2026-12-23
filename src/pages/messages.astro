@@ -153,6 +153,7 @@ import Base from '../layouts/Base.astro';
   .chat-body :global(.bubble) { max-width: min(78%, 520px); padding: 10px 14px; border-radius: 14px; background: var(--white); border: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: .95rem; }
   .chat-body :global(.bubble.mine) { align-self: flex-end; background: var(--sky-100); color: var(--ink); border-color: var(--sky-200); }
   .chat-body :global(.bubble.locked) { font-style: italic; color: var(--muted); }
+  .chat-body :global(.bubble a) { color: var(--sky-700); text-decoration: underline; text-underline-offset: 2px; }
   .chat-body :global(.bubble time) { display: block; font-size: .7rem; opacity: .7; margin-top: 2px; text-align: right; }
   .chat-body :global(.receipt) { align-self: flex-end; display: flex; align-items: center; gap: 6px; padding-right: 4px; font-size: .75rem; color: var(--muted); }
   .chat-body :global(.receipt .avatar) { width: 18px; height: 18px; font-size: .62rem; }
@@ -179,6 +180,7 @@ import Base from '../layouts/Base.astro';
   import { avatar, authorName, authorFacts, el } from '../lib/posts';
   import * as M from '../lib/messages';
   import { track } from '../lib/track';
+  import { linkify } from '../lib/linkify';
   import { showPushNudge } from '../lib/pushNudge';
 
   const $ = (id: string) => document.getElementById(id)!;
@@ -404,7 +406,8 @@ import Base from '../layouts/Base.astro';
       const day = new Date(m.created_at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
       if (day !== lastDay) { nodes.push(el('div', 'day', day)); lastDay = day; }
       const b = el('div', ['bubble', m.mine ? 'mine' : '', m.text === null ? 'locked' : ''].filter(Boolean).join(' '),
-        m.text ?? '🔒 Older message, saved with the old messages password. It will appear once you or the other trekker brings older messages back.');
+        m.text !== null ? '' : '🔒 Older message, saved with the old messages password. It will appear once you or the other trekker brings older messages back.');
+      if (m.text !== null) b.append(...linkify(m.text));
       const t = el('time', '', new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
       t.dateTime = m.created_at;
       b.append(t);
