@@ -1,13 +1,20 @@
 ---
-// One-time promo popup. Shows once per visitor (remembered in localStorage),
-// and stops showing by itself after `until`. To run a new promo, change
-// `id` (so everyone sees it once again), `image`, `href`, `alt` and `until`.
+// First-visit promo popup: Kokhe Danda fixed departures. Shows once per visitor
+// (remembered in localStorage). The date, seats left, price and booking link come live from the
+// departures table, so a full date is replaced by the next one, and the popup
+// stays hidden when no bookable date is left. It stops for good after `until`. Add or edit dates at /admin/ – no code change needed.
+// To run a different promo, change `id` (so everyone sees it once), `trek`, `days`,
+// `image`, `label`, `until` and `flexible`. The image has an empty date box that the text below sits on.
 const promo = {
-  id: 'khopra-ridge-2026-12-01',
-  image: '/images/promo/khopra-ridge-1-dec.jpg',
-  href: '/fixed-departures/',
-  alt: 'Fixed departure: Khopra Ridge Trek, 8 days from Pokhara, starting 1 or 2 December 2026, with Discover Parbat',
-  until: '2026-12-01T23:59:00+05:45',
+  id: 'kokhe-danda-5-days',
+  trek: 'kokhe-danda',
+  days: 5,          // the image says "5 days", so other lengths are skipped
+  noticeDays: 1,    // stop offering a date this many days before it starts
+  until: '2026-12-26T23:59:59+05:45',
+  // Flexible start: `start` is the date in the departures table that this wording is for
+  flexible: { start: '2026-12-27', short: '27/28 Dec', text: 'Flexible start: 27 or 28 December' },
+  image: '/images/promo/kokhe-danda-5-days.jpg',
+  label: 'Fixed departure: Kokhe Danda Trek, 5 days from Pokhara, with Discover Parbat',
 };
 ---
 <div
@@ -15,22 +22,29 @@ const promo = {
   id="promo"
   role="dialog"
   aria-modal="true"
-  aria-label="Fixed departure: Khopra Ridge Trek"
+  aria-label={promo.label}
   data-id={promo.id}
+  data-trek={promo.trek}
+  data-days={promo.days}
+  data-notice={promo.noticeDays}
   data-until={promo.until}
+  data-flex={JSON.stringify(promo.flexible)}
   hidden
 >
   <div class="promo-box">
     <button type="button" class="promo-x" id="promo-x" aria-label="Close">
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
     </button>
-    <a href={promo.href} class="promo-link" id="promo-link">
-      <img data-src={promo.image} alt={promo.alt} width="1080" height="1350" />
+    <a class="promo-link" id="promo-link" target="_blank" rel="noopener">
+      <img data-src={promo.image} alt={`${promo.label}. Book your seat.`} width="1080" height="1350" />
+      <span class="promo-start"><small>Departs</small> <b id="promo-start"></b></span>
+      <span class="promo-info"><b id="promo-dates"></b> <span id="promo-extra"></span></span>
     </a>
   </div>
 </div>
 
 <style>
+  @font-face { font-family: 'Promo Date'; font-weight: 800; font-display: swap; src: url('/fonts/promo-date.woff2') format('woff2'); }
   .promo {
     position: fixed; inset: 0; z-index: 10000;
     display: flex; align-items: center; justify-content: center;
@@ -45,6 +59,22 @@ const promo = {
   }
   .promo-link { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.6); }
   .promo-link img { display: block; width: 100%; height: auto; }
+  /* Text over the image's date box. cqw = 1% of the image width, so it scales with it. */
+  .promo-link { position: relative; container-type: inline-size; color: #ffffff; text-decoration: none; }
+  .promo-start, .promo-info {
+    position: absolute; top: 67.35%; height: 9.4%;
+    display: flex; flex-direction: column; justify-content: center; line-height: 1.2; white-space: nowrap;
+  }
+  .promo-start { left: 5.2%; width: 27.8%; padding-left: 2.8cqw; color: #13301f; }
+  .promo-start small { font-size: 1.95cqw; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .promo-start b { font: 800 4.9cqw/1.15 'Promo Date', Georgia, serif; }
+  .promo-info { left: 33%; right: 5.2%; padding-left: 3cqw; font-size: 2.45cqw; gap: 0.7cqw; }
+  .promo-info b { font-size: 3cqw; font-weight: 600; }
+  @media (max-width: 540px) {
+    .promo-info { font-size: 2.9cqw; }
+    .promo-info b { font-size: 3.5cqw; }
+    .promo-start small { font-size: 2.4cqw; }
+  }
   .promo-x {
     position: absolute; top: -14px; right: -14px; z-index: 1;
     width: 44px; height: 44px; border-radius: 50%;
@@ -64,41 +94,78 @@ const promo = {
 </style>
 
 <script>
+  import { fetchUpcoming, type Departure } from '../data/departures';
+  import { bookingUrl } from '../data/operator';
+
   const box = document.getElementById('promo') as HTMLElement | null;
   const skip = /^\/(admin|login|messages|unsubscribe)/.test(location.pathname);
-  if (box && !skip) {
-    const key = 'tpn-promo-seen:' + box.dataset.id;
-    let seen = false;
-    try { seen = localStorage.getItem(key) === '1'; } catch {}
-    const expired = Date.now() > Date.parse(box.dataset.until || '');
+  const key = 'tpn-promo-seen:' + box?.dataset.id;
+  let seen = false;
+  try { seen = localStorage.getItem(key) === '1'; } catch {}
 
-    if (!seen && !expired) {
-      const img = box.querySelector('img') as HTMLImageElement;
-      const closeBtn = document.getElementById('promo-x') as HTMLButtonElement;
-      const link = document.getElementById('promo-link') as HTMLAnchorElement;
+  const utc = (iso: string) => new Date(iso + 'T00:00:00Z');
+  const fmt = (d: Date, o: Intl.DateTimeFormatOptions) => d.toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' });
+  // toLocaleDateString gives "Sept" in some browsers; keep every month to three letters.
+  const short = (d: Date) => `${d.getUTCDate()} ${fmt(d, { month: 'short' }).slice(0, 3)}`;
 
-      const remember = () => { try { localStorage.setItem(key, '1'); } catch {} };
-      const close = () => {
-        box.hidden = true;
-        document.body.style.overflow = '';
-        document.removeEventListener('keydown', onKey);
-        remember();
-      };
-      const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
-
-      closeBtn.addEventListener('click', close);
-      box.addEventListener('click', (e) => { if (e.target === box) close(); });
-      link.addEventListener('click', remember);
-
-      img.onload = () => {
-        setTimeout(() => {
-          box.hidden = false;
-          document.body.style.overflow = 'hidden';
-          document.addEventListener('keydown', onKey);
-          closeBtn.focus();
-        }, 800);
-      };
-      img.src = img.dataset.src || '';
-    }
+  function range(d: Departure): string {
+    const a = utc(d.start);
+    const b = new Date(a);
+    b.setUTCDate(b.getUTCDate() + d.days - 1);
+    const end = fmt(b, { day: 'numeric', month: 'long', year: 'numeric' });
+    if (a.getUTCFullYear() !== b.getUTCFullYear()) return `${short(a)} ${a.getUTCFullYear()} – ${short(b)} ${b.getUTCFullYear()}`;
+    return a.getUTCMonth() === b.getUTCMonth() ? `${a.getUTCDate()} – ${end}` : `${short(a)} – ${end}`;
   }
+
+  async function run(box: HTMLElement) {
+    // First bookable day, counted from today in Nepal
+    const nepalNow = Date.now() + (5 * 60 + 45) * 60_000;
+    const from = new Date(nepalNow + Number(box.dataset.notice) * 86_400_000).toISOString().slice(0, 10);
+    const [next, later] = (await fetchUpcoming()).filter((d) =>
+      d.trek === box.dataset.trek && d.days === Number(box.dataset.days) && d.seatsLeft > 0 && d.start >= from);
+    if (!next) return;
+    const flexible = JSON.parse(box.dataset.flex || 'null');
+    const flex = flexible?.start === next.start ? flexible : null;
+
+    const img = box.querySelector('img') as HTMLImageElement;
+    const closeBtn = document.getElementById('promo-x') as HTMLButtonElement;
+    const link = document.getElementById('promo-link') as HTMLAnchorElement;
+
+    link.href = bookingUrl(next);
+    document.getElementById('promo-start')!.textContent = flex?.short ?? short(utc(next.start));
+    document.getElementById('promo-dates')!.textContent = flex?.text ?? range(next);
+    // Once seats start filling, show how many are left; before that, the following date
+    const filling = next.seatsLeft < next.groupMax;
+    document.getElementById('promo-extra')!.textContent = [
+      filling && `${next.seatsLeft} of ${next.groupMax} seats left`,
+      next.price && `${next.price} per person`,
+      !filling && (later ? `also departs ${short(utc(later.start))}` : 'small group, local guide'),
+    ].filter(Boolean).join(' · ');
+
+    const close = () => {
+      box.hidden = true;
+      document.body.style.overflow = '';
+      document.removeEventListener('keydown', onKey);
+      try { localStorage.setItem(key, '1'); } catch {}
+    };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close(); };
+
+    closeBtn.addEventListener('click', close);
+    box.addEventListener('click', (e) => { if (e.target === box) close(); });
+    link.addEventListener('click', () => setTimeout(close, 0)); // booking form opens in a new tab
+
+    img.onload = () => {
+      setTimeout(() => {
+        box.hidden = false;
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', onKey);
+        closeBtn.focus();
+      }, 800);
+    };
+    img.src = img.dataset.src || '';
+  }
+
+  // If the dates can't be loaded, show nothing rather than an old date.
+  const expired = Date.now() > Date.parse(box?.dataset.until || '');
+  if (box && !skip && !seen && !expired) run(box).catch(() => {});
 </script>
