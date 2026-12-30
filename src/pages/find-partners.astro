@@ -150,5 +150,9 @@ const FB = 'https://www.facebook.com/groups/887606059135821';
       all = [...trips, ...group].sort((a, b) => a.start_date.localeCompare(b.start_date));
       render();
     })
-    .catch((e) => { console.error(e.message); all = []; render(); });
+    .catch((e) => {
+      console.error(e.message);
+      if (grid.querySelector('[data-ssr]')) return; // keep the cards that came with the page
+      all = []; render();
+    });
 </script>

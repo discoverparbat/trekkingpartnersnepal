@@ -16,7 +16,7 @@ const full = d.seatsLeft <= 0;
 const name = trek?.name ?? d.trek;
 ---
 {trek && region && (
-<article class:list={['dep', { full }]}>
+<article class:list={['dep', { full }]} data-start={d.start}>
   <div class="dep-date">
     <span class="dep-day">{date.toLocaleDateString('en-GB', { day: '2-digit' })}</span>
     <span class="dep-month">{date.toLocaleDateString('en-GB', { month: 'short' })}</span>

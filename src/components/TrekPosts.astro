@@ -45,6 +45,7 @@ const postHref = trek ? `/find-partners/new/?trek=${trek}` : '/find-partners/new
       cta.hidden = cards.length === 0;
     } catch (e: any) {
       console.error('Partner posts:', e.message);
+      if (grid.querySelector('[data-ssr]')) return; // keep the cards that came with the page
       grid.hidden = true;
       empty.hidden = false;
     }

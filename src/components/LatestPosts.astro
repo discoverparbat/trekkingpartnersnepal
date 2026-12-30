@@ -49,6 +49,7 @@ const FB = 'https://www.facebook.com/groups/887606059135821';
     })
     .catch((e) => {
       console.error('Latest posts:', e.message);
+      if (grid.querySelector('[data-ssr]')) return; // keep the cards that came with the page
       grid.hidden = true;
       empty.hidden = false;
     });
