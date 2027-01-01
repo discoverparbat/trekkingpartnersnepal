@@ -45,7 +45,7 @@ export function autoGuide(trek: Trek): TrekGuide {
 
   const permits = trek.restricted
     ? `<p>${name} is in a <strong>restricted area</strong>. You need a special permit that only a registered trekking agency can apply for, and a licensed guide must walk with you. Since 2026 a single trekker can get the permit too, but going with a partner splits the guide's cost. See <a href="${RESTRICTED}">how restricted-area permits work</a>.</p>`
-    : `<p>A licensed guide isn't mandatory on ${name} in 2026, and you don't need a TIMS card. You'll still need the entry permit for any conservation area or national park the route passes through, which you can get yourself. Full details in <a href="${GUIDE_RULES}">Do You Need a Guide to Trek in Nepal?</a></p>
+    : `<p>A licensed guide isn't mandatory on ${name} in 2027, and you don't need a TIMS card. You'll still need the entry permit for any conservation area or national park the route passes through, which you can get yourself. Full details in <a href="${GUIDE_RULES}">Do You Need a Guide to Trek in Nepal?</a></p>
 <p>We still recommend a local guide${quiet ? ', especially on a quieter trail like this one, where signposts are rare and you may not see other trekkers all day' : ''}.</p>`;
 
   const tips = [
@@ -79,13 +79,13 @@ ${finding}`,
         q: `Can I trek ${name} solo?`,
         a: trek.restricted
           ? `${name} is a restricted area, so a licensed guide must go with you. Since 2026 a single trekker can get the restricted-area permit through a registered agency, but going with a partner splits the guide's cost.`
-          : `Yes. A guide is not mandatory on ${name} in 2026. ${quiet ? 'It is a quiet trail, so we recommend going with a partner or a local guide.' : 'A partner or a local guide still makes it safer and cheaper.'}`,
+          : `Yes. A guide is not mandatory on ${name} in 2027. ${quiet ? 'It is a quiet trail, so we recommend going with a partner or a local guide.' : 'A partner or a local guide still makes it safer and cheaper.'}`,
       },
       {
         q: `Do I need a guide for ${name}?`,
         a: trek.restricted
           ? `Yes. ${name} is in a restricted area: the special permit has to be arranged through a registered trekking agency and a licensed guide must walk with you.`
-          : `No, a licensed guide is not mandatory on ${name} in 2026 and TIMS is not required. You still need the entry permit for any conservation area or national park on the route. We recommend a local guide anyway.`,
+          : `No, a licensed guide is not mandatory on ${name} in 2027 and TIMS is not required. You still need the entry permit for any conservation area or national park on the route. We recommend a local guide anyway.`,
       },
       {
         q: `When is the best time to trek ${name}?`,

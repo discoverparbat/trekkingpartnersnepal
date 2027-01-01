@@ -44,7 +44,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
     ],
     faq: [
-      { q: 'Can I trek to Annapurna Base Camp without a guide?', a: 'Yes. A guide is not required on the ABC trail in 2026. You only need the ACAP permit, which you can get yourself in Pokhara or Kathmandu. TIMS is not required.' },
+      { q: 'Can I trek to Annapurna Base Camp without a guide?', a: 'Yes. A guide is not required on the ABC trail in 2027. You only need the ACAP permit, which you can get yourself in Pokhara or Kathmandu. TIMS is not required.' },
       { q: 'Is Annapurna Base Camp hard for beginners?', a: 'It is moderate. The altitude is manageable at 4,130 m, but the many stone staircases make it tiring. Reasonably fit beginners do it every season.' },
       { q: 'Is ABC good to trek solo?', a: 'In peak season the trail is busy and well marked, so solo trekkers are rarely alone for long. A partner helps with costs and safety, especially in winter.' },
       { q: 'Can I combine Poon Hill and ABC?', a: 'Yes. Many trekkers start via Ghorepani and Poon Hill, then cross to Tadapani and Chhomrong to join the ABC trail.' },
@@ -61,7 +61,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is required for EBC in 2026, and no TIMS card. You need the <strong>Sagarmatha National Park entry permit</strong>, paid at Monjo, plus a <strong>local municipality fee</strong> paid at Lukla. You can arrange both yourself on the way. See <a href="${GUIDE_RULES}">the 2026 guide and permit rules</a>.</p>
+        html: `<p>No guide is required for EBC in 2027, and no TIMS card. You need the <strong>Sagarmatha National Park entry permit</strong>, paid at Monjo, plus a <strong>local municipality fee</strong> paid at Lukla. You can arrange both yourself on the way. See <a href="${GUIDE_RULES}">the 2027 guide and permit rules</a>.</p>
 <p>The main trail is very busy and easy to follow. A guide or a partner earns their keep above Dingboche, where altitude sickness becomes a real risk and decisions about turning back matter.</p>`,
       },
       {
@@ -80,7 +80,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
     ],
     faq: [
-      { q: 'Do I need a guide for Everest Base Camp in 2026?', a: 'No. A guide is not mandatory on the Everest Base Camp trail. You need the Sagarmatha National Park permit and the local municipality fee, which you can arrange yourself. TIMS is not required.' },
+      { q: 'Do I need a guide for Everest Base Camp in 2027?', a: 'No. A guide is not mandatory on the Everest Base Camp trail. You need the Sagarmatha National Park permit and the local municipality fee, which you can arrange yourself. TIMS is not required.' },
       { q: 'How hard is the Everest Base Camp trek?', a: 'The walking is not technical, but you sleep above 4,900 m for several nights, so altitude is the real challenge. Follow an acclimatisation plan with rest days in Namche and Dingboche.' },
       { q: 'What is the best month for Everest Base Camp?', a: 'October and November are the most popular, followed by late March to May. Both offer stable weather and many trekkers to team up with.' },
       { q: 'Can I trek EBC solo?', a: 'Yes, legally and practically. In season the trail is busy. A partner or guide is a good idea above Dingboche, where altitude sickness becomes more likely.' },
@@ -116,7 +116,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
     ],
     faq: [
-      { q: 'Do I need a guide for the Annapurna Circuit?', a: 'Not legally. In 2026 a guide is not required on the Annapurna Circuit. You need the ACAP permit, which you can get yourself. A guide or partner is strongly recommended for the Thorong La crossing.' },
+      { q: 'Do I need a guide for the Annapurna Circuit?', a: 'Not legally. In 2027 a guide is not required on the Annapurna Circuit. You need the ACAP permit, which you can get yourself. A guide or partner is strongly recommended for the Thorong La crossing.' },
       { q: 'Is Thorong La open in winter?', a: 'Sometimes. In December to February the pass is often blocked by snow, and it can close for days after a storm. Check conditions locally in Manang before you go up.' },
       { q: 'Where can I find a partner for the Thorong La pass?', a: 'Manang is the best place on the trail, because nearly everyone stops there to acclimatise. You can also post your dates on Trekking Partners Nepal before you start.' },
     ],
@@ -132,7 +132,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is needed and no TIMS card. You need the <strong>ACAP permit</strong>, which you can get yourself at the Nepal Tourism Board in Pokhara. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No guide is needed and no TIMS card. You need the <strong>ACAP permit</strong>, which you can get yourself at the Nepal Tourism Board in Pokhara. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>The trail is busy and well signposted, so it's one of the easiest treks to follow on your own. Even so, a local guide adds a lot here: the stories behind the Magar and Gurung villages, the food and the people you'd otherwise walk past.</p>`,
       },
       {
@@ -168,7 +168,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>The route is inside the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. A guide isn't legally required. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>The route is inside the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. A guide isn't legally required. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>Above Ghorepani the trail is much quieter than Poon Hill and less obvious in cloud. After snowfall the upper section can be icy and needs <strong>crampons</strong>, so in winter go with a partner or a local guide who knows the current conditions.</p>`,
       },
       {
@@ -203,7 +203,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is required and no TIMS card. You need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No guide is required and no TIMS card. You need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>The trail is clear in good weather, but cloud often rolls up the ridge in the afternoon, and above High Camp the path can be hard to follow in mist or snow. Walk with a partner or guide on the upper section, start early and turn back if the weather closes in.</p>`,
       },
       {
@@ -238,7 +238,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is required and no TIMS card. You need the <strong>Langtang National Park permit</strong>, which you can get yourself at the Nepal Tourism Board in Kathmandu or at the park office in Dhunche on the way. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No guide is required and no TIMS card. You need the <strong>Langtang National Park permit</strong>, which you can get yourself at the Nepal Tourism Board in Kathmandu or at the park office in Dhunche on the way. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>The valley trail is easy to follow, but a local guide brings the Tamang villages and monasteries to life, and is especially worth it for Tserko Ri or if you continue over to Gosaikunda.</p>`,
       },
       {
@@ -273,7 +273,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is required and no TIMS card. As for <a href="/everest-region/everest-base-camp/">Everest Base Camp</a>, you need the <strong>Sagarmatha National Park permit</strong> (at Monjo) and the <strong>local municipality fee</strong> (at Lukla). See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No guide is required and no TIMS card. As for <a href="/everest-region/everest-base-camp/">Everest Base Camp</a>, you need the <strong>Sagarmatha National Park permit</strong> (at Monjo) and the <strong>local municipality fee</strong> (at Lukla). See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>The valley trail to Gokyo is straightforward. If you plan to cross the <strong>Cho La</strong> or <strong>Renjo La</strong> passes, go with a guide or experienced partner, especially when there's snow or ice.</p>`,
       },
       {
@@ -415,7 +415,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>Khopra lies inside the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. A guide isn't legally required. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>Khopra lies inside the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. A guide isn't legally required. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>We do recommend a guide, or at least a partner. The trail is quiet and less signposted than the main Annapurna routes, cloud often fills the forest in the afternoon, and the <strong>Khayer Lake</strong> side trip is a long, high day on a faint trail. Don't do that part alone.</p>`,
       },
       {
@@ -450,7 +450,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No TIMS card is needed, and a guide isn't legally required. The classic 5-day route from Galeshwor to Baiseri via Tikot <strong>needs no permit</strong>. You only need the <strong>ACAP permit</strong> if you exit towards Ghorepani or Nayapul, and you can get it yourself in Pokhara. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No TIMS card is needed, and a guide isn't legally required. The classic 5-day route from Galeshwor to Baiseri via Tikot <strong>needs no permit</strong>. You only need the <strong>ACAP permit</strong> if you exit towards Ghorepani or Nayapul, and you can get it yourself in Pokhara. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>It's a quiet trail with few signs and junctions in the forest, and accommodation is arranged locally, so a local guide makes it much smoother.</p>`,
       },
       {
@@ -486,7 +486,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>The only permit you need is the <strong>Api Nampa Conservation Area permit</strong>. No restricted-area permit and no TIMS card. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>The only permit you need is the <strong>Api Nampa Conservation Area permit</strong>. No restricted-area permit and no TIMS card. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>A guide isn't legally required, but we'd strongly recommend one here. Trails are unmarked, there are no teahouses on the upper sections, food and camping need arranging, and few people speak English.</p>`,
       },
       {
@@ -591,7 +591,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>Panchase sits outside the Annapurna Conservation Area, so the usual route <strong>doesn't need an ACAP permit</strong>, and no TIMS card is needed. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>Panchase sits outside the Annapurna Conservation Area, so the usual route <strong>doesn't need an ACAP permit</strong>, and no TIMS card is needed. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>A guide isn't required. The forest paths have several junctions and few signs, though, and homestays work best when someone local arranges them. A local guide also knows the birds, plants and the story of the Panchase temple.</p>`,
       },
       {
@@ -626,7 +626,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>Khumai and Korchon lie in the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>Khumai and Korchon lie in the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>A guide isn't required, but we recommend one. It's a newer, quieter route with few signs, and cloud often fills the forest in the afternoon. Facilities higher up are basic, and a local guide will know which lodges are open.</p>`,
       },
       {
@@ -661,7 +661,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>Sikles and the routes above it are in the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>Sikles and the routes above it are in the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>, which you can get yourself in Pokhara. No TIMS card. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>A guide isn't legally required, but we strongly recommend one. Trails above Sikles are faint, there are no teahouses on the ridges, and you'll need help arranging camping gear, food and homestays.</p>`,
       },
       {
@@ -697,7 +697,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>The route is in the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>: NPR 3,000 for foreigners, NPR 1,000 for Indians and NPR 1,500 for other SAARC nationals. Since 21 November 2026 it is checked at a new <strong>ACAP checkpoint in Baskot</strong>, Narchyang, the last village on the route, so get it in Pokhara or Kathmandu before you go (<a href="/news/annapurna-north-base-camp-acap-checkpoint/">read the update</a>). No TIMS card, and no restricted-area permit. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>The route is in the Annapurna Conservation Area, so you need the <strong>ACAP permit</strong>: NPR 3,000 for foreigners, NPR 1,000 for Indians and NPR 1,500 for other SAARC nationals. Since 21 November 2026 it is checked at a new <strong>ACAP checkpoint in Baskot</strong>, Narchyang, the last village on the route, so get it in Pokhara or Kathmandu before you go (<a href="/news/annapurna-north-base-camp-acap-checkpoint/">read the update</a>). No TIMS card, and no restricted-area permit. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>A guide isn't legally required, but on this route we'd treat one as essential. The trail is hard to find in places, camp space needs arranging in busy periods, and help is far away.</p>`,
       },
       {
@@ -732,7 +732,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is legally required and no TIMS card. You need the <strong>Sagarmatha National Park permit</strong> (at Monjo) and the <strong>local municipality fee</strong> (at Lukla). See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No guide is legally required and no TIMS card. You need the <strong>Sagarmatha National Park permit</strong> (at Monjo) and the <strong>local municipality fee</strong> (at Lukla). See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>We strongly recommend a guide. The passes are where trekkers get lost or hurt: trails over moraine are hard to follow, the Cho La glacier can need microspikes, and conditions change fast.</p>`,
       },
       {
@@ -767,7 +767,7 @@ export const trekGuides: Record<string, TrekGuide> = {
       },
       {
         heading: 'Do you need a guide or permit?',
-        html: `<p>No guide is legally required and no TIMS card. You need the <strong>Langtang National Park permit</strong>, which you can get yourself in Kathmandu or at Dhunche. See <a href="${GUIDE_RULES}">the 2026 rules</a>.</p>
+        html: `<p>No guide is legally required and no TIMS card. You need the <strong>Langtang National Park permit</strong>, which you can get yourself in Kathmandu or at Dhunche. See <a href="${GUIDE_RULES}">the 2027 rules</a>.</p>
 <p>The trail to the lake is clear, but the crossing of the Laurebina La towards Helambu can be confusing in cloud or snow. A local guide also adds a lot on a pilgrimage trail like this one.</p>`,
       },
       {
